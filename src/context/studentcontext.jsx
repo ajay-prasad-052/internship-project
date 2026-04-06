@@ -19,6 +19,55 @@ const defaultApplications = [
     status: "shortlisted",
     submittedAt: "April 1, 2026",
   },
+  {
+    id: "INT-1044",
+    name: " asif anwar",
+    role: " electric vehicle",
+    status: "shortlisted",
+    submittedAt: " january 12, 2026",
+  },
+  {
+    id: "INT-1045",
+    name: "Raushan kumar",
+    role: " electric vehicle",
+    status: "shortlisted",
+    submittedAt: "january 121, 2026",
+  },
+  {
+    id: "INT-1047",
+    name: "vishal kumar goutam",
+    role: " fronted developer",
+    status: "shortlisted",
+    submittedAt: "january 12, 2026",
+  },
+  {
+    id: "INT-1048",
+    name: "ayushman verma",
+    role: " electric vehicle",
+    status: "shortlisted",
+    submittedAt: "january 12, 2026",
+  },
+  {
+    id: "INT-1049",
+    name: " ajay prasad",
+    role: " fullstack developer",
+    status: "shortlisted",
+    submittedAt: "january 12, 2026",
+  },
+  {
+    id: "INT-1043",
+    name: " mona kumari",
+    role: " fronted developer",
+    status: "shortlisted",
+    submittedAt: "january 12, 2026",
+  },
+  {
+    id: "INT-1043",
+    name: "Sara Khan",
+    role: "Product Strategy Intern",
+    status: "shortlisted",
+    submittedAt: "january 12, 2026",
+  },
 ];
 
 export const StudentProvider = ({ children }) => {
