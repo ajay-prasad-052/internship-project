@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { Link } from "react-router-dom";
 
 import StudentContext from "../context/studentcontext";
 
@@ -53,7 +54,8 @@ const Dashboard = () => {
                   {application.fullName || application.name}
                 </h2>
                 <p className="mt-1 text-sm text-slate-300">
-                  {application.role} | {application.college || "Student applicant"}
+                  {application.role} |{" "}
+                  {application.college || "Student applicant"}
                 </p>
               </div>
               <span className="inline-flex w-fit rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-200">
@@ -80,6 +82,11 @@ const Dashboard = () => {
                 </span>
                 {application.submittedAt}
               </p>
+              <Link to={`/verify/${application.id}`}>
+                <button className="bg-blue-500 text-white px-4 py-2 rounded mt-2">
+                  Verify Student
+                </button>
+              </Link>
             </div>
           </article>
         ))}

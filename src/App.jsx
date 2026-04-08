@@ -7,6 +7,7 @@ import Contact from "./pages/contact";
 import Dashboard from "./pages/dashboard";
 import Home from "./pages/home";
 import Internship from "./pages/internship";
+import Verify from "./pages/verify";
 
 const App = () => {
   return (
@@ -19,6 +20,7 @@ const App = () => {
           <Route path="/apply" element={<Apply />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/verify/:id" element={<Verify />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

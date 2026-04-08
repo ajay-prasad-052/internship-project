@@ -20,55 +20,83 @@ const defaultApplications = [
     submittedAt: "April 1, 2026",
   },
   {
-    id: "INT-1044",
+    id: "vd123456",
     name: " asif anwar",
     role: " electric vehicle",
     status: "shortlisted",
     submittedAt: " january 12, 2026",
+    college: "shershah engineering college",
   },
   {
-    id: "INT-1045",
+    id: "Vv87386",
     name: "Raushan kumar",
     role: " electric vehicle",
     status: "shortlisted",
     submittedAt: "january 121, 2026",
   },
   {
-    id: "INT-1047",
+    id: "Vv787874",
     name: "vishal kumar goutam",
     role: " fronted developer",
     status: "shortlisted",
     submittedAt: "january 12, 2026",
   },
   {
-    id: "INT-1048",
+    id: "Vv464638",
     name: "ayushman verma",
     role: " electric vehicle",
     status: "shortlisted",
     submittedAt: "january 12, 2026",
   },
   {
-    id: "INT-1049",
+    id: "Vv843843",
     name: " ajay prasad",
     role: " fullstack developer",
     status: "shortlisted",
     submittedAt: "january 12, 2026",
   },
   {
-    id: "INT-1043",
+    id: "Vv334543",
     name: " mona kumari",
     role: " fronted developer",
     status: "shortlisted",
     submittedAt: "january 12, 2026",
   },
   {
-    id: "INT-1043",
+    id: "INT-1051",
     name: "Sara Khan",
     role: "Product Strategy Intern",
     status: "shortlisted",
     submittedAt: "january 12, 2026",
   },
 ];
+
+const mergeApplications = (defaultList, storedList) => {
+  if (!Array.isArray(storedList)) {
+    return defaultList;
+  }
+
+  const storedById = new Map();
+
+  storedList.forEach((application) => {
+    if (application?.id) {
+      storedById.set(application.id, application);
+    }
+  });
+
+  const defaultIds = new Set(defaultList.map((application) => application.id));
+
+  const mergedDefaults = defaultList.map((application) => ({
+    ...application,
+    ...(storedById.get(application.id) ?? {}),
+  }));
+
+  const additionalStored = storedList.filter(
+    (application) => application?.id && !defaultIds.has(application.id),
+  );
+
+  return [...mergedDefaults, ...additionalStored];
+};
 
 export const StudentProvider = ({ children }) => {
   const [applications, setApplications] = useState(() => {
@@ -79,7 +107,7 @@ export const StudentProvider = ({ children }) => {
     }
 
     try {
-      return JSON.parse(stored);
+      return mergeApplications(defaultApplications, JSON.parse(stored));
     } catch {
       window.localStorage.removeItem(STORAGE_KEY);
       return defaultApplications;
